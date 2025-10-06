@@ -13,6 +13,5 @@ export class PlaceRobotDto {
   y: number;
 
   @IsEnum(Direction)
-  @IsOptional()
-  direction?: Direction = Direction.NORTH;
+  direction: Direction = Direction.NORTH;
 }
