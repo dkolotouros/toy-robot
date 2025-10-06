@@ -64,16 +64,16 @@ export class RobotService {
 
     async moveRobot(): Promise<RobotResponseDto> {
         const currentRobot = await this.getCurrentRobot();
-    
+
         if (!currentRobot) {
           throw new Error('Robot not placed on the table');
         }
-    
+
         const { x, y, direction } = currentRobot;
         const nextPosition = this.calculateNextPosition(x, y, direction);
-    
+
         if (!this.isValidPosition(nextPosition.x, nextPosition.y)) {
-           return currentRobot;
+           throw new Error('Cannot move: robot would fall off the table');
         }
     
          await this.robotCurrentRepository.save({
