@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const DirectionSchema = z.enum(["NORTH", "SOUTH", "EAST", "WEST"]);
 
@@ -15,6 +15,6 @@ const ResponseSchema = z.object({
   });
 
 
-type Direction = z.infer<typeof DirectionSchema>;
-type PlaceRobotDTO = z.infer<typeof PlaceRobotSchema>;
-type ResponseDTO = z.infer<typeof ResponseSchema>;
+export type Direction = z.infer<typeof DirectionSchema>;
+export type PlaceRobotDTO = z.infer<typeof PlaceRobotSchema>;
+export type ResponseDTO = z.infer<typeof ResponseSchema>;
