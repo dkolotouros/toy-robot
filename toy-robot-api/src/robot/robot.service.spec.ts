@@ -185,9 +185,7 @@ describe('RobotService', () => {
       };
       mockRobotRepository.findOne.mockResolvedValue(robot);
 
-      const result = await service.moveRobot();
-
-      expect(result).toEqual(robot);
+      await expect(service.moveRobot()).rejects.toThrow('Cannot move: robot would fall off the table');
       expect(mockRobotRepository.save).not.toHaveBeenCalled();
     });
 
@@ -201,9 +199,7 @@ describe('RobotService', () => {
       };
       mockRobotRepository.findOne.mockResolvedValue(robot);
 
-      const result = await service.moveRobot();
-
-      expect(result).toEqual(robot);
+      await expect(service.moveRobot()).rejects.toThrow('Cannot move: robot would fall off the table');
       expect(mockRobotRepository.save).not.toHaveBeenCalled();
     });
 
@@ -217,9 +213,7 @@ describe('RobotService', () => {
       };
       mockRobotRepository.findOne.mockResolvedValue(robot);
 
-      const result = await service.moveRobot();
-
-      expect(result).toEqual(robot);
+      await expect(service.moveRobot()).rejects.toThrow('Cannot move: robot would fall off the table');
       expect(mockRobotRepository.save).not.toHaveBeenCalled();
     });
 
@@ -233,9 +227,7 @@ describe('RobotService', () => {
       };
       mockRobotRepository.findOne.mockResolvedValue(robot);
 
-      const result = await service.moveRobot();
-
-      expect(result).toEqual(robot);
+      await expect(service.moveRobot()).rejects.toThrow('Cannot move: robot would fall off the table');
       expect(mockRobotRepository.save).not.toHaveBeenCalled();
     });
   });
