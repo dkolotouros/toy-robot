@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { RobotPosition } from './types/robot';
 import { RobotGrid } from './components/RobotGrid';
 import { Button } from './components/Button';
@@ -11,6 +11,14 @@ function App() {
   const [showReport, setShowReport] = useState(false);
 
   const clearError = () => setError(null);
+
+  useEffect(() => {
+    const loadRobotPosition = async () => {
+        const position = await robotApi.getReport();
+        if(position) setRobotPosition(position);
+    }
+    loadRobotPosition();
+    }, []);
 
   const handleCellClick = async (x: number, y: number) => {
     try {
@@ -70,7 +78,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-8">
       <h1 className="text-3xl font-bold text-white mb-2">Toy Robot Simulator</h1>
-      <p className="text-gray-400 mb-8">Click on a cell to place robot. Use the buttons or arrow keys to move</p>
+      <p className="text-gray-400 mb-8">Click on a cell to place robot. Use the buttons to move</p>
 
       <div className="mb-6">
         <RobotGrid robotPosition={robotPosition} onCellClick={handleCellClick} />
