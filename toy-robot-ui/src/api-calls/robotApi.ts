@@ -13,14 +13,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export async function placeRobot(
   x: number,
   y: number,
-  direction: Direction
+  direction?: Direction
 ): Promise<RobotPosition> {
   const response = await fetch(`${API_BASE_URL}/robot/place`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ x, y, direction }),
+    body: JSON.stringify({ x, y, ...(direction && { direction }) }),
   });
   return handleResponse<RobotPosition>(response);
 }
